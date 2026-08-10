@@ -11,7 +11,7 @@ Smart Care explores how familiar physical controls, voice interaction and lightw
 The project focuses on one clear connected-care loop:
 
 ```text
-Speak / Press / Turn
+Speak / Press / Pull
         ↓
 Arduino Nano ESP32
         ↓
@@ -30,7 +30,7 @@ Authorised Family Review
 - **Continuous Care Record** — timestamped check-ins that can be organised for later review
 - **Medication Reminder** — reminder feedback followed by user confirmation and record upload
 - **Emergency Help** — long-press SOS interaction and event logging
-- **Volume Control** — persistent physical rotary control for audio accessibility
+- **Pull-to-Adjust Volume** — audio level is controlled through the physical extension of the product control rather than a rotary knob
 
 ## System Documentation
 
@@ -67,7 +67,7 @@ Planned prototype extensions:
 5. MAX98357A + speaker audio feedback
 6. Medication reminder confirmation flow
 7. Long-press SOS event flow
-8. EC11 rotary volume control
+8. B10K linear potentiometer for pull-distance volume sensing
 
 ## Hardware
 
@@ -85,7 +85,7 @@ Interaction modules:
 - MAX98357A I2S amplifier
 - 4 Ω / 3 W speaker
 - SSD1306 0.96 in OLED display
-- EC11 rotary encoder
+- B10K linear potentiometer linked to the pull / extension mechanism
 
 See [`hardware/BOM.md`](hardware/BOM.md) for the prototype bill of materials.
 
@@ -181,6 +181,7 @@ The prototype translates research findings into interaction decisions:
 - Need for continuity → timestamped Care Records
 - Family distance → authorised remote review
 - Need for reassurance → multimodal visual and audio feedback
+- Physical form as interface → pull distance directly maps to perceived audio volume
 
 ## License
 
