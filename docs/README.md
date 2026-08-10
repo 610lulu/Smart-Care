@@ -1,29 +1,85 @@
 # Smart Care Documentation
 
-## Planned design documents
+## Design Documentation
 
-- `system_architecture.png` — complete system architecture diagram
-- `interaction_flow.png` — user interaction flow diagram
+This folder contains the visual documentation of the Smart Care interaction prototype.
 
-These visuals will document:
+The project explores a connected-care companion system for older adults living alone with chronic conditions.
 
-`User Interaction → Arduino Nano ESP32 → Connected Care → Family Review`
+## Visual Documents
 
-## System layers
+### 1. System Architecture
 
-1. Physical interaction layer
-   - Buttons
-   - Rotary encoder
-   - Microphone
-   - Speaker
-   - Display
+`system_architecture.png`
 
-2. Embedded layer
-   - Arduino Nano ESP32 (ESP32-S3)
-   - Local interaction control
-   - Wi-Fi communication
+Shows the complete technical structure:
 
-3. Cloud layer
-   - Care records
-   - Daily summaries
-   - Authorised family review
+```
+User Interaction
+        ↓
+Arduino Nano ESP32
+        ↓
+Wi-Fi Communication
+        ↓
+Cloud Care Record
+        ↓
+AI Daily Summary
+        ↓
+Family Review
+```
+
+### 2. Interaction Flow
+
+`interaction_flow.png`
+
+Shows the main user journey:
+
+```
+Physical Action
+        ↓
+Device Feedback
+        ↓
+Information Upload
+        ↓
+Care Record Generation
+        ↓
+Remote Review
+```
+
+## System Layers
+
+### Physical Interaction Layer
+
+- Hold-to-speak button
+- Medication confirmation button
+- SOS button
+- Rotary encoder
+- Microphone
+- Speaker
+- Display
+
+### Embedded Control Layer
+
+- Arduino Nano ESP32 (ESP32-S3)
+- Local interaction logic
+- Wi-Fi communication
+- Device status feedback
+
+### Connected Care Layer
+
+- Cloud health record
+- Daily summary generation
+- Authorised family access
+
+## Prototype Purpose
+
+This documentation supports interaction design validation and technical feasibility exploration.
+
+The prototype focuses on:
+
+- Reducing technology barriers for elderly users
+- Supporting independent living
+- Creating continuous care records
+- Maintaining family connection
+
+> This prototype is for design research and interaction testing. It is not a medical device and does not provide diagnosis.
