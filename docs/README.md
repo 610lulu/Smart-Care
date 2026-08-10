@@ -1,10 +1,6 @@
 # Smart Care Documentation
 
-## Design Documentation
-
-This folder contains the visual documentation of the Smart Care interaction prototype.
-
-The project explores a connected-care companion system for older adults living alone with chronic conditions.
+This folder contains visual documentation for the Smart Care interaction prototype: a connected-care companion concept for older adults living alone with chronic conditions.
 
 ## Visual Documents
 
@@ -12,9 +8,9 @@ The project explores a connected-care companion system for older adults living a
 
 `system_architecture.png`
 
-Shows the complete technical structure:
+Shows the technical structure of the prototype:
 
-```
+```text
 User Interaction
         ↓
 Arduino Nano ESP32
@@ -23,18 +19,18 @@ Wi-Fi Communication
         ↓
 Cloud Care Record
         ↓
-AI Daily Summary
+AI-assisted Daily Summary
         ↓
-Family Review
+Authorised Family Review
 ```
 
-### 2. Interaction Flow
+### 2. Core Interaction Flow
 
 `interaction_flow.png`
 
-Shows the main user journey:
+Shows the main interaction sequence:
 
-```
+```text
 Physical Action
         ↓
 Device Feedback
@@ -50,36 +46,41 @@ Remote Review
 
 ### Physical Interaction Layer
 
-- Hold-to-speak button
+- Hold-to-Speak button
 - Medication confirmation button
 - SOS button
-- Rotary encoder
-- Microphone
+- EC11 rotary encoder
+- I2S microphone
 - Speaker
-- Display
+- OLED display
+- Status light
 
 ### Embedded Control Layer
 
 - Arduino Nano ESP32 (ESP32-S3)
 - Local interaction logic
 - Wi-Fi communication
-- Device status feedback
+- Device-state feedback
 
 ### Connected Care Layer
 
-- Cloud health record
-- Daily summary generation
-- Authorised family access
+- Cloud Care Record
+- Speech-to-text processing
+- Non-diagnostic daily summary generation
+- Authorised family review
 
 ## Prototype Purpose
 
-This documentation supports interaction design validation and technical feasibility exploration.
+The prototype supports interaction-design validation and technical-feasibility exploration. It focuses on:
 
-The prototype focuses on:
+- reducing technology barriers for older adults
+- supporting independent everyday routines
+- creating continuous, timestamped Care Records
+- maintaining authorised family connection
+- providing clear tactile, visual and audio feedback
 
-- Reducing technology barriers for elderly users
-- Supporting independent living
-- Creating continuous care records
-- Maintaining family connection
+## Safety Boundary
 
-> This prototype is for design research and interaction testing. It is not a medical device and does not provide diagnosis.
+Smart Care is a design-research and interaction-testing prototype. It is **not a medical device** and does not provide diagnosis, treatment or clinical decision support.
+
+The local Flask server is intended only for prototype testing on a trusted local network. Portfolio demonstrations should use mock or synthetic records rather than identifiable personal health information.
