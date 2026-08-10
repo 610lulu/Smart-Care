@@ -49,7 +49,8 @@ Remote Review
 - Hold-to-Speak button
 - Medication confirmation button
 - SOS button
-- EC11 rotary encoder
+- Pull-to-adjust volume control
+- B10K linear potentiometer
 - I2S microphone
 - Speaker
 - OLED display
@@ -61,6 +62,7 @@ Remote Review
 - Local interaction logic
 - Wi-Fi communication
 - Device-state feedback
+- Analog input mapping for volume adjustment
 
 ### Connected Care Layer
 
@@ -78,6 +80,23 @@ The prototype supports interaction-design validation and technical-feasibility e
 - creating continuous, timestamped Care Records
 - maintaining authorised family connection
 - providing clear tactile, visual and audio feedback
+- connecting physical product form with digital interaction
+
+## Volume Interaction Rationale
+
+Instead of using a traditional rotary control, Smart Care explores a pull-based volume interaction. The physical extension distance becomes the input value, creating a direct relationship between touch, movement and audio feedback.
+
+```text
+Pull Distance
+      ↓
+Linear Potentiometer
+      ↓
+Arduino Nano ESP32
+      ↓
+Volume Mapping
+      ↓
+Speaker Output
+```
 
 ## Safety Boundary
 
