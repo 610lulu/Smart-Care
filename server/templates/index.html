@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Care Review</title>
+<style>
+body{font-family:Arial;margin:40px;background:#faf8f3}
+.card{background:white;padding:16px;border-radius:12px;margin:12px 0;border:1px solid #ddd}
+</style>
+</head>
+<body>
+<h1>Smart Care Daily Review</h1>
+{% for r in records %}
+<div class="card">
+<b>{{r.time}}</b><br>
+{{r.type}}<br>
+{{r.content}}
+</div>
+{% endfor %}
+</body>
+</html>
