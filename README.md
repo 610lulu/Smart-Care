@@ -1,87 +1,187 @@
 # Smart Care
 
-A functional interaction prototype for a health-management companion robot for older adults living alone with chronic conditions.
+**A tactile, audio-first connected-care companion prototype for older adults living alone with chronic conditions.**
+
+Smart Care explores how familiar physical controls, voice interaction and lightweight connected-care records can reduce interaction barriers in everyday health-management routines while supporting authorised family review.
+
+> **Prototype boundary:** Smart Care is an interaction-design prototype for portfolio demonstration and technical feasibility exploration. It is **not a medical device**, does not diagnose conditions, and is not intended for clinical use.
 
 ## Prototype Goal
 
-The project explores a connected-care interaction loop:
+The project focuses on one clear connected-care loop:
 
+```text
+Speak / Press / Turn
+        ↓
+Arduino Nano ESP32
+        ↓
+Wi-Fi Upload
+        ↓
+Care Record
+        ↓
+Daily Review
+        ↓
+Authorised Family Review
 ```
-Physical Interaction → Arduino Nano ESP32 → Wi-Fi Upload → Care Record → Daily Review
-```
 
-## Prototype Scenarios
+## Key Interaction Scenarios
 
-- **Voice Companion** — hold-to-speak interaction
-- **Continuous Care Record** — timestamped check-in records
-- **Medication Reminder** — reminder confirmation and record upload
-- **Emergency Help** — SOS trigger and event upload
-- **Volume Control** — physical rotary interaction
+- **Voice Companion** — hold-to-speak interaction rather than always-on listening
+- **Continuous Care Record** — timestamped check-ins that can be organised for later review
+- **Medication Reminder** — reminder feedback followed by user confirmation and record upload
+- **Emergency Help** — long-press SOS interaction and event logging
+- **Volume Control** — persistent physical rotary control for audio accessibility
 
 ## System Documentation
 
-The complete design system is documented through:
-
 ### System Architecture
 
-![System Architecture](docs/system_architecture.png)
+![Smart Care System Architecture](docs/system_architecture.png)
 
-### Interaction Flow
+### Core Interaction Flow
 
-![Interaction Flow](docs/interaction_flow.png)
+![Smart Care Core Interaction Flow](docs/interaction_flow.png)
 
-## Repository Structure
+### Prototype Wiring
 
-```text
-Smart-Care/
-├── firmware/
-│   └── SmartCareNanoESP32/
-├── server/
-├── hardware/
-│   └── BOM.md
-└── docs/
-    ├── system_architecture.png
-    ├── interaction_flow.png
-    └── README.md
-```
+![Smart Care Prototype Wiring Diagram](hardware/wiring_diagram.png)
+
+## Prototype Status
+
+Current repository scope:
+
+- Arduino Nano ESP32 starter firmware
+- Wi-Fi connection and HTTP event upload
+- Local Flask care-record server
+- Browser-based daily review page
+- Hardware bill of materials
+- System architecture, interaction flow and wiring documentation
+- Local credential template with secrets excluded from Git
+
+Planned prototype extensions:
+
+1. SSD1306 OLED status feedback
+2. SPH0645 I2S microphone capture
+3. Speech-to-text processing
+4. Non-diagnostic daily summarisation
+5. MAX98357A + speaker audio feedback
+6. Medication reminder confirmation flow
+7. Long-press SOS event flow
+8. EC11 rotary volume control
 
 ## Hardware
 
 Main controller:
 
-- Arduino Nano ESP32 (ESP32-S3)
+- **Arduino Nano ESP32 (ESP32-S3)**
 
 Interaction modules:
 
-- Hold-to-Speak button
+- Hold-to-Speak momentary button
 - Medication confirmation button
 - SOS button
-- Status LED
+- RGB / status LED
 - SPH0645 I2S microphone
-- MAX98357A amplifier
-- Speaker
-- SSD1306 OLED display
+- MAX98357A I2S amplifier
+- 4 Ω / 3 W speaker
+- SSD1306 0.96 in OLED display
 - EC11 rotary encoder
 
-## Server Scope
+See [`hardware/BOM.md`](hardware/BOM.md) for the prototype bill of materials.
 
-The Flask server included in this repository is a **local prototype server for interaction testing only**.
+## Repository Structure
 
-It is used to validate:
+```text
+Smart-Care/
+├── .gitignore
+├── LICENSE
+├── README.md
+│
+├── docs/
+│   ├── README.md
+│   ├── system_architecture.png
+│   └── interaction_flow.png
+│
+├── firmware/
+│   └── SmartCareNanoESP32/
+│       ├── SmartCareNanoESP32.ino
+│       └── secrets.example.h
+│
+├── hardware/
+│   ├── BOM.md
+│   └── wiring_diagram.png
+│
+└── server/
+    ├── app.py
+    ├── requirements.txt
+    └── templates/
+        └── index.html
+```
 
-- Event upload
-- Care record generation
-- Daily review interface
+## Run the Local Prototype
 
-It is not designed for public deployment and does not implement production-level authentication, encryption, or medical data management.
+### 1. Start the Flask server
 
-## Design Principle
+```bash
+cd server
+python -m venv .venv
+```
 
-The prototype follows a research-to-technology approach:
+Activate the environment and install dependencies:
 
-- Privacy concern → push-to-talk interaction
-- Touchscreen difficulty → physical controls
-- Need for continuity → care records
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+The prototype server runs on port `5000`.
+
+### 2. Configure local device credentials
+
+Inside `firmware/SmartCareNanoESP32/`, copy:
+
+```text
+secrets.example.h → secrets.h
+```
+
+Then edit only your local `secrets.h`:
+
+```cpp
+#define WIFI_SSID "YOUR_WIFI_NAME"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+#define SERVER_URL "http://YOUR_COMPUTER_IP:5000/record"
+```
+
+`secrets.h` is excluded by `.gitignore` and should never be committed.
+
+### 3. Upload the firmware
+
+Open:
+
+```text
+firmware/SmartCareNanoESP32/SmartCareNanoESP32.ino
+```
+
+Select **Arduino Nano ESP32** in Arduino IDE and upload the sketch. The Nano ESP32 and the computer running Flask should be on the same local network for this prototype setup.
+
+## Server Scope & Security
+
+The Flask server in this repository is a **local interaction-prototyping server only**. It is used to validate event upload, care-record generation and the daily-review interface.
+
+It is **not intended for public deployment** and does not currently implement production-level authentication, encryption, access control, clinical data governance or medical-record compliance.
+
+For portfolio demos, use mock or synthetic records rather than identifiable personal health data.
+
+## Design Rationale
+
+The prototype translates research findings into interaction decisions:
+
+- Privacy concern → push-to-talk rather than always-on listening
+- Touchscreen difficulty → persistent tactile physical controls
+- Need for continuity → timestamped Care Records
 - Family distance → authorised remote review
+- Need for reassurance → multimodal visual and audio feedback
 
-> This repository is for interaction prototyping and portfolio demonstration. It is not a medical device and does not provide diagnosis.
+## License
+
+Copyright © 2026 610LULU. All rights reserved. See [`LICENSE`](LICENSE).
