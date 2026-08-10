@@ -1,0 +1,33 @@
+# Secrets and local credentials
+.env
+.env.*
+secrets.h
+credentials.h
+**/secrets.h
+**/credentials.h
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local prototype data / care records
+records/
+uploads/
+audio/
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Arduino / embedded build output
+build/
+.pio/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
