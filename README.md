@@ -63,6 +63,18 @@ Interaction modules:
 - SSD1306 OLED display
 - EC11 rotary encoder
 
+## Server Scope
+
+The Flask server included in this repository is a **local prototype server for interaction testing only**.
+
+It is used to validate:
+
+- Event upload
+- Care record generation
+- Daily review interface
+
+It is not designed for public deployment and does not implement production-level authentication, encryption, or medical data management.
+
 ## Design Principle
 
 The prototype follows a research-to-technology approach:
