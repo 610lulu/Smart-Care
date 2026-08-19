@@ -182,7 +182,3 @@ The prototype translates research findings into interaction decisions:
 - Family distance → authorised remote review
 - Need for reassurance → multimodal visual and audio feedback
 - Physical form as interface → pull distance directly maps to perceived audio volume
-
-## License
-
-Copyright © 2026 610LULU. All rights reserved. See [`LICENSE`](LICENSE).
